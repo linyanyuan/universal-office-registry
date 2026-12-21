@@ -1,0 +1,36 @@
+name: Build & Publish Registry Index
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "plugins/**"
+      - "releases/**"
+      - "assets/**"
+      - "scripts/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Verify all plugin submissions
+        run: node scripts/verify-submission.mjs
+      - name: Build dist/registry.json
+        run: node scripts/build-registry.mjs
+      - name: Commit updated dist/registry.json if changed
+        run: |
+          if ! git diff --quiet dist/registry.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add dist/registry.json
+            git commit -m "chore(registry): rebuild dist/registry.json"
+            git push
+          fi

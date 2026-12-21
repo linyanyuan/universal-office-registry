@@ -1,0 +1,21 @@
+name: Verify Plugin Submission
+
+on:
+  pull_request:
+    paths:
+      - "plugins/**"
+      - "releases/**"
+      - "scripts/**"
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Verify plugin manifests & SHA-256
+        run: node scripts/verify-submission.mjs --verify-remote
+      - name: Test registry index build
+        run: node scripts/build-registry.mjs

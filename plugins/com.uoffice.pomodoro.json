@@ -1,0 +1,38 @@
+{
+  "id": "com.uoffice.pomodoro",
+  "name": "番茄专注钟",
+  "nameEn": "Pomodoro Focus",
+  "tagline": "简洁无打扰的本地番茄专注计时器，支持 AI 副驾复盘与补录",
+  "description": "提供 25/5/15 分钟专注与休息预设、自定义专注任务标签、本地持久化专注历史与今日统计。自动向内置 Pi Agent 注册只读统计查询与安全确认补录工具，完整适配浅色/暗色主题与 Android 移动端。",
+  "category": "效率工具",
+  "tags": ["番茄钟", "专注", "时间管理", "AI 复盘"],
+  "author": {
+    "name": "Universal Office",
+    "github": "linyanyuan",
+    "url": "https://github.com/linyanyuan/universal-office-registry",
+    "verified": true
+  },
+  "trustTier": "official",
+  "icon": "timer",
+  "iconUrl": "https://raw.githubusercontent.com/linyanyuan/universal-office-registry/main/assets/com.uoffice.pomodoro/icon.svg",
+  "screenshots": [],
+  "latestVersion": "1.0.0",
+  "minHostVersion": "0.1.0",
+  "releasedAt": "2026-12-21T12:00:00Z",
+  "changelog": "- 首个正式版本发布：支持 25/5/15 分钟番茄计时与进度圆环\n- 支持本地 KV 持久化、今日/累计统计及 AI 复盘补录工具\n- 完整适配浅色/深色主题与 Windows / macOS / Android",
+  "platforms": ["windows", "macos", "android"],
+  "permissions": [
+    "storage:self",
+    "ai:register-tools",
+    "ai:register-skills",
+    "ai:read-active-context"
+  ],
+  "hasAiTools": true,
+  "hasAiSkills": true,
+  "sizeBytes": 7898,
+  "downloadUrl": "https://raw.githubusercontent.com/linyanyuan/universal-office-registry/main/releases/com.uoffice.pomodoro-1.0.0.uop",
+  "sha256": "439c4e0223a0f7ee2e87e031983ae5c7faaefe03bddf813a1ee08c92f9f0a0f5",
+  "repoUrl": "https://github.com/linyanyuan/universal-office-registry",
+  "issuesUrl": "https://github.com/linyanyuan/universal-office-registry/issues",
+  "license": "MIT"
+}
