@@ -1,0 +1,45 @@
+{
+  "id": "com.uoffice.skill.weekly-report",
+  "kind": "skill",
+  "name": "周报结构化提炼",
+  "nameEn": "Structured Weekly Report",
+  "tagline": "自动梳理零散笔记与工作记录，按核心产出、数据进展、风险阻塞与下周计划输出高可读周报",
+  "description": "自动梳理零散笔记与工作记录，按「本周核心产出 / 数据进展 / 风险阻塞 / 下周计划」结构输出高可读周报，支持经理汇报版与团队同步版一键切换。纯 Markdown AI 技能包，零脚本执行，安全轻量。",
+  "category": "写作润色",
+  "tags": [
+    "周报",
+    "写作润色",
+    "汇报",
+    "结构化"
+  ],
+  "author": {
+    "name": "Universal Office",
+    "github": "linyanyuan",
+    "url": "https://github.com/linyanyuan/universal-office-registry",
+    "verified": true
+  },
+  "trustTier": "official",
+  "icon": "file-text",
+  "iconUrl": "https://raw.githubusercontent.com/linyanyuan/universal-office-registry/main/assets/com.uoffice.skill.weekly-report/icon.svg",
+  "screenshots": [],
+  "latestVersion": "1.0.0",
+  "minHostVersion": "0.2.18",
+  "releasedAt": "2026-12-22T02:00:00Z",
+  "changelog": "- 首个正式版本发布：内置「经理汇报版」「团队同步版」「OKR 对齐版」三种周报输出模板\n- 支持自动量化提炼、去口语化润色及风险升级建议\n- 纯 Markdown AI 技能包，零代码执行，跨 Windows / macOS / Android 通用",
+  "platforms": [
+    "windows",
+    "macos",
+    "android"
+  ],
+  "permissions": [
+    "ai:register-skills"
+  ],
+  "hasAiTools": false,
+  "hasAiSkills": true,
+  "sizeBytes": 3042,
+  "downloadUrl": "https://raw.githubusercontent.com/linyanyuan/universal-office-registry/main/releases/com.uoffice.skill.weekly-report-1.0.0.uop",
+  "sha256": "8b9721ca5565e8583dcace71efb2271c2dd9e2c1ef6ada057e519048674228c3",
+  "repoUrl": "https://github.com/linyanyuan/universal-office-registry",
+  "issuesUrl": "https://github.com/linyanyuan/universal-office-registry/issues",
+  "license": "MIT"
+}

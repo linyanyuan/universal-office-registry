@@ -1,0 +1,134 @@
+name: Moderate Plugin or Skill
+
+on:
+  workflow_dispatch:
+    inputs:
+      plugin_id:
+        description: "目标插件或技能 ID（例如 com.example.my-plugin）"
+        required: true
+        type: string
+      action:
+        description: "治理操作类型"
+        required: true
+        type: choice
+        options:
+          - deprecate
+          - yank
+          - restore
+          - delete
+      reason:
+        description: "操作原因（deprecate / yank 时写入清单，可选）"
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  moderate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Apply moderation action
+        env:
+          PLUGIN_ID: ${{ inputs.plugin_id }}
+          MOD_ACTION: ${{ inputs.action }}
+          MOD_REASON: ${{ inputs.reason }}
+        run: |
+          node --input-type=module -e '
+            import fs from "node:fs";
+            import path from "node:path";
+
+            const pluginId = String(process.env.PLUGIN_ID || "").trim();
+            const action = String(process.env.MOD_ACTION || "").trim();
+            const reason = String(process.env.MOD_REASON || "").trim();
+
+            if (!/^[a-z0-9][a-z0-9.-]{1,62}$/.test(pluginId)) {
+              throw new Error(`Invalid plugin_id: ${pluginId}`);
+            }
+
+            const manifestPath = path.join("plugins", `${pluginId}.json`);
+
+            if (action === "delete") {
+              if (fs.existsSync(manifestPath)) {
+                fs.rmSync(manifestPath, { force: true });
+                console.log(`[DELETE] Removed ${manifestPath}`);
+              } else {
+                console.warn(`[WARN] ${manifestPath} not found`);
+              }
+
+              if (fs.existsSync("releases")) {
+                for (const file of fs.readdirSync("releases")) {
+                  if (file.startsWith(`${pluginId}-`) && file.endsWith(".uop")) {
+                    const target = path.join("releases", file);
+                    fs.rmSync(target, { force: true });
+                    console.log(`[DELETE] Removed ${target}`);
+                  }
+                }
+              }
+
+              const assetDir = path.join("assets", pluginId);
+              if (fs.existsSync(assetDir)) {
+                fs.rmSync(assetDir, { recursive: true, force: true });
+                console.log(`[DELETE] Removed ${assetDir}`);
+              }
+            } else {
+              if (!fs.existsSync(manifestPath)) {
+                throw new Error(`Plugin manifest not found: ${manifestPath}`);
+              }
+              const data = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
+
+              if (action === "deprecate") {
+                data.status = "deprecated";
+                if (reason) data.deprecatedReason = reason;
+                delete data.yankedReason;
+              } else if (action === "yank") {
+                data.status = "yanked";
+                if (reason) data.yankedReason = reason;
+                delete data.deprecatedReason;
+              } else if (action === "restore") {
+                delete data.status;
+                delete data.yankedReason;
+                delete data.deprecatedReason;
+              } else {
+                throw new Error(`Unsupported action: ${action}`);
+              }
+
+              fs.writeFileSync(manifestPath, JSON.stringify(data, null, 2) + "\n", "utf8");
+              console.log(`[OK] Updated ${manifestPath} with action=${action}`);
+            }
+          '
+
+      - name: Rebuild registry index
+        run: node scripts/build-registry.mjs
+
+      - name: Verify remaining manifests
+        run: node scripts/verify-submission.mjs
+
+      - name: Commit and push changes
+        env:
+          PLUGIN_ID: ${{ inputs.plugin_id }}
+          MOD_ACTION: ${{ inputs.action }}
+          MOD_REASON: ${{ inputs.reason }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          MSG="chore(moderate): ${MOD_ACTION} ${PLUGIN_ID}"
+          if [ -n "${MOD_REASON}" ]; then
+            MSG="${MSG} — ${MOD_REASON}"
+          fi
+          git commit -m "${MSG}"
+          git push origin HEAD:main

@@ -1,0 +1,45 @@
+{
+  "id": "com.uoffice.skill.meeting-actions",
+  "kind": "skill",
+  "name": "会议纪要行动项抽取",
+  "nameEn": "Meeting Actions Extractor",
+  "tagline": "从杂乱会议记录或语音转写稿中自动抽取决策结论、带责任人与截止日期的待办清单及遗留风险",
+  "description": "将杂乱会议记录或语音转写稿提炼为结构化纪要，自动抽取「决策结论 + 待办事项（负责人/截止日期/验收标准）+ 遗留风险」并生成可勾选清单。纯 Markdown AI 技能包，零脚本执行，安全轻量。",
+  "category": "会议复盘",
+  "tags": [
+    "会议纪要",
+    "行动项",
+    "复盘",
+    "待办清单"
+  ],
+  "author": {
+    "name": "Universal Office",
+    "github": "linyanyuan",
+    "url": "https://github.com/linyanyuan/universal-office-registry",
+    "verified": true
+  },
+  "trustTier": "official",
+  "icon": "check-square",
+  "iconUrl": "https://raw.githubusercontent.com/linyanyuan/universal-office-registry/main/assets/com.uoffice.skill.meeting-actions/icon.svg",
+  "screenshots": [],
+  "latestVersion": "1.0.0",
+  "minHostVersion": "0.2.18",
+  "releasedAt": "2026-12-22T02:00:00Z",
+  "changelog": "- 首个正式版本发布：支持语音转写稿降噪、决议与争议点分离\n- 自动输出标准 Markdown 可勾选待办清单及负责人/截止日/验收标准表格\n- 纯 Markdown AI 技能包，零代码执行，跨 Windows / macOS / Android 通用",
+  "platforms": [
+    "windows",
+    "macos",
+    "android"
+  ],
+  "permissions": [
+    "ai:register-skills"
+  ],
+  "hasAiTools": false,
+  "hasAiSkills": true,
+  "sizeBytes": 2832,
+  "downloadUrl": "https://raw.githubusercontent.com/linyanyuan/universal-office-registry/main/releases/com.uoffice.skill.meeting-actions-1.0.0.uop",
+  "sha256": "786a401710d4cffeec119241785c6792d329fc46525a5fb1d0084021ba04a76f",
+  "repoUrl": "https://github.com/linyanyuan/universal-office-registry",
+  "issuesUrl": "https://github.com/linyanyuan/universal-office-registry/issues",
+  "license": "MIT"
+}

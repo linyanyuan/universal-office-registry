@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 /**
  * Merges all `plugins/*.json` entries into `dist/registry.json`.
+ * Preserves moderation/type/social metadata (status, yankedReason, deprecatedReason,
+ * kind, githubStars, etc.) and sorts official items cleanly before community items.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -20,9 +22,28 @@ if (fs.existsSync(pluginsDir)) {
   for (const file of files) {
     const raw = fs.readFileSync(path.join(pluginsDir, file), "utf8");
     const parsed = JSON.parse(raw);
-    entries.push(parsed);
+    entries.push({
+      ...parsed,
+      ...(parsed.kind ? { kind: parsed.kind } : {}),
+      ...(parsed.status ? { status: parsed.status } : {}),
+      ...(parsed.yankedReason ? { yankedReason: parsed.yankedReason } : {}),
+      ...(parsed.deprecatedReason ? { deprecatedReason: parsed.deprecatedReason } : {}),
+      ...(typeof parsed.githubStars === "number" ? { githubStars: parsed.githubStars } : {}),
+    });
   }
 }
+
+entries.sort((a, b) => {
+  const tierA = a.trustTier === "official" ? 0 : 1;
+  const tierB = b.trustTier === "official" ? 0 : 1;
+  if (tierA !== tierB) return tierA - tierB;
+
+  const kindA = a.kind === "skill" ? 1 : 0;
+  const kindB = b.kind === "skill" ? 1 : 0;
+  if (kindA !== kindB) return kindA - kindB;
+
+  return String(a.id || "").localeCompare(String(b.id || ""));
+});
 
 const registry = {
   registryVersion: 1,
@@ -34,4 +55,4 @@ const registry = {
 fs.mkdirSync(outDir, { recursive: true });
 const outFile = path.join(outDir, "registry.json");
 fs.writeFileSync(outFile, JSON.stringify(registry, null, 2) + "\n", "utf8");
-console.log(`[OK] Built ${outFile} with ${entries.length} plugin(s).`);
+console.log(`[OK] Built ${outFile} with ${entries.length} item(s).`);

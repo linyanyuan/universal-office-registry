@@ -1,50 +1,8 @@
 {
   "registryVersion": 1,
   "registryName": "Universal Office 官方插件市场",
-  "updatedAt": "2026-12-21T15:04:45.798Z",
+  "updatedAt": "2026-12-22T02:35:54.848Z",
   "plugins": [
-    {
-      "author": {
-        "name": "测试",
-        "verified": false
-      },
-      "category": "思维工具",
-      "changelog": "v0.1.0 发布",
-      "description": "本地端到端加密文件与笔记传输插件：使用非对称公钥信封加密，仅指定接收人在其电脑的万能办公中可解密查看。",
-      "hasAiSkills": true,
-      "hasAiTools": true,
-      "icon": "file-badge",
-      "id": "com.community.secure-share",
-      "latestVersion": "0.1.0",
-      "license": "MIT",
-      "minHostVersion": "0.1.0",
-      "name": "密匣传书",
-      "permissions": [
-        "storage:self",
-        "files:self",
-        "cross-plugin:com.uoffice.notes:read",
-        "ai:register-tools",
-        "ai:register-skills",
-        "ai:read-active-context"
-      ],
-      "platforms": [
-        "windows",
-        "macos",
-        "android"
-      ],
-      "releasedAt": "2026-12-21T14:47:48.982Z",
-      "screenshots": [],
-      "sha256": "2c406426be21fa7a04464ad1493a694ff7c7f94e90d586e68fc223c29f9242e4",
-      "sizeBytes": 21614,
-      "tagline": "本地端到端加密文件与笔记传输插件：使用非对称公钥信封加密，仅指定接收人在其电脑的万能办公中可解密查看。",
-      "tags": [
-        "文档办公",
-        "AI",
-        "工具"
-      ],
-      "trustTier": "community",
-      "downloadUrl": "https://market.moyanlin.cn/mirror/releases/com.community.secure-share-0.1.0.uop"
-    },
     {
       "id": "com.uoffice.pomodoro",
       "name": "番茄专注钟",
@@ -91,6 +49,183 @@
       "repoUrl": "https://github.com/linyanyuan/universal-office-registry",
       "issuesUrl": "https://github.com/linyanyuan/universal-office-registry/issues",
       "license": "MIT"
+    },
+    {
+      "id": "com.uoffice.skill.contract-review",
+      "kind": "skill",
+      "name": "合同风险条款排查",
+      "nameEn": "Contract Risk Review",
+      "tagline": "面向商务采购、外包与劳动合同，系统筛查违约不对等、隐性续约、知识产权与付款验收等高频风险",
+      "description": "面向日常商务采购、外包与劳动合同，系统筛查违约责任不对等、隐性续约、知识产权归属、付款验收模糊等高频风险点，并给出逐条修改建议。纯 Markdown AI 技能包，零脚本执行，安全轻量。",
+      "category": "公文与合同",
+      "tags": [
+        "合同审阅",
+        "风险排查",
+        "法务辅助",
+        "公文与合同"
+      ],
+      "author": {
+        "name": "Universal Office",
+        "github": "linyanyuan",
+        "url": "https://github.com/linyanyuan/universal-office-registry",
+        "verified": true
+      },
+      "trustTier": "official",
+      "icon": "shield-alert",
+      "iconUrl": "https://raw.githubusercontent.com/linyanyuan/universal-office-registry/main/assets/com.uoffice.skill.contract-review/icon.svg",
+      "screenshots": [],
+      "latestVersion": "1.0.0",
+      "minHostVersion": "0.2.18",
+      "releasedAt": "2026-12-22T02:00:00Z",
+      "changelog": "- 首个正式版本发布：覆盖商务采购、技术外包、服务合作与劳动合同 12 类高频风险清单\n- 按「高/中/低」风险分级输出条款定位、风险解析与可直接替换的修订建议\n- 纯 Markdown AI 技能包，零代码执行，跨 Windows / macOS / Android 通用",
+      "platforms": [
+        "windows",
+        "macos",
+        "android"
+      ],
+      "permissions": [
+        "ai:register-skills"
+      ],
+      "hasAiTools": false,
+      "hasAiSkills": true,
+      "sizeBytes": 3501,
+      "downloadUrl": "https://raw.githubusercontent.com/linyanyuan/universal-office-registry/main/releases/com.uoffice.skill.contract-review-1.0.0.uop",
+      "sha256": "7da5ffd779c670ce273e7f7763b7883e8ade870cacde7332244d88355cf967d2",
+      "repoUrl": "https://github.com/linyanyuan/universal-office-registry",
+      "issuesUrl": "https://github.com/linyanyuan/universal-office-registry/issues",
+      "license": "MIT"
+    },
+    {
+      "id": "com.uoffice.skill.meeting-actions",
+      "kind": "skill",
+      "name": "会议纪要行动项抽取",
+      "nameEn": "Meeting Actions Extractor",
+      "tagline": "从杂乱会议记录或语音转写稿中自动抽取决策结论、带责任人与截止日期的待办清单及遗留风险",
+      "description": "将杂乱会议记录或语音转写稿提炼为结构化纪要，自动抽取「决策结论 + 待办事项（负责人/截止日期/验收标准）+ 遗留风险」并生成可勾选清单。纯 Markdown AI 技能包，零脚本执行，安全轻量。",
+      "category": "会议复盘",
+      "tags": [
+        "会议纪要",
+        "行动项",
+        "复盘",
+        "待办清单"
+      ],
+      "author": {
+        "name": "Universal Office",
+        "github": "linyanyuan",
+        "url": "https://github.com/linyanyuan/universal-office-registry",
+        "verified": true
+      },
+      "trustTier": "official",
+      "icon": "check-square",
+      "iconUrl": "https://raw.githubusercontent.com/linyanyuan/universal-office-registry/main/assets/com.uoffice.skill.meeting-actions/icon.svg",
+      "screenshots": [],
+      "latestVersion": "1.0.0",
+      "minHostVersion": "0.2.18",
+      "releasedAt": "2026-12-22T02:00:00Z",
+      "changelog": "- 首个正式版本发布：支持语音转写稿降噪、决议与争议点分离\n- 自动输出标准 Markdown 可勾选待办清单及负责人/截止日/验收标准表格\n- 纯 Markdown AI 技能包，零代码执行，跨 Windows / macOS / Android 通用",
+      "platforms": [
+        "windows",
+        "macos",
+        "android"
+      ],
+      "permissions": [
+        "ai:register-skills"
+      ],
+      "hasAiTools": false,
+      "hasAiSkills": true,
+      "sizeBytes": 2832,
+      "downloadUrl": "https://raw.githubusercontent.com/linyanyuan/universal-office-registry/main/releases/com.uoffice.skill.meeting-actions-1.0.0.uop",
+      "sha256": "786a401710d4cffeec119241785c6792d329fc46525a5fb1d0084021ba04a76f",
+      "repoUrl": "https://github.com/linyanyuan/universal-office-registry",
+      "issuesUrl": "https://github.com/linyanyuan/universal-office-registry/issues",
+      "license": "MIT"
+    },
+    {
+      "id": "com.uoffice.skill.weekly-report",
+      "kind": "skill",
+      "name": "周报结构化提炼",
+      "nameEn": "Structured Weekly Report",
+      "tagline": "自动梳理零散笔记与工作记录，按核心产出、数据进展、风险阻塞与下周计划输出高可读周报",
+      "description": "自动梳理零散笔记与工作记录，按「本周核心产出 / 数据进展 / 风险阻塞 / 下周计划」结构输出高可读周报，支持经理汇报版与团队同步版一键切换。纯 Markdown AI 技能包，零脚本执行，安全轻量。",
+      "category": "写作润色",
+      "tags": [
+        "周报",
+        "写作润色",
+        "汇报",
+        "结构化"
+      ],
+      "author": {
+        "name": "Universal Office",
+        "github": "linyanyuan",
+        "url": "https://github.com/linyanyuan/universal-office-registry",
+        "verified": true
+      },
+      "trustTier": "official",
+      "icon": "file-text",
+      "iconUrl": "https://raw.githubusercontent.com/linyanyuan/universal-office-registry/main/assets/com.uoffice.skill.weekly-report/icon.svg",
+      "screenshots": [],
+      "latestVersion": "1.0.0",
+      "minHostVersion": "0.2.18",
+      "releasedAt": "2026-12-22T02:00:00Z",
+      "changelog": "- 首个正式版本发布：内置「经理汇报版」「团队同步版」「OKR 对齐版」三种周报输出模板\n- 支持自动量化提炼、去口语化润色及风险升级建议\n- 纯 Markdown AI 技能包，零代码执行，跨 Windows / macOS / Android 通用",
+      "platforms": [
+        "windows",
+        "macos",
+        "android"
+      ],
+      "permissions": [
+        "ai:register-skills"
+      ],
+      "hasAiTools": false,
+      "hasAiSkills": true,
+      "sizeBytes": 3042,
+      "downloadUrl": "https://raw.githubusercontent.com/linyanyuan/universal-office-registry/main/releases/com.uoffice.skill.weekly-report-1.0.0.uop",
+      "sha256": "8b9721ca5565e8583dcace71efb2271c2dd9e2c1ef6ada057e519048674228c3",
+      "repoUrl": "https://github.com/linyanyuan/universal-office-registry",
+      "issuesUrl": "https://github.com/linyanyuan/universal-office-registry/issues",
+      "license": "MIT"
+    },
+    {
+      "author": {
+        "name": "测试",
+        "verified": false
+      },
+      "category": "思维工具",
+      "changelog": "v0.1.0 发布",
+      "description": "本地端到端加密文件与笔记传输插件：使用非对称公钥信封加密，仅指定接收人在其电脑的万能办公中可解密查看。",
+      "hasAiSkills": true,
+      "hasAiTools": true,
+      "icon": "file-badge",
+      "id": "com.community.secure-share",
+      "latestVersion": "0.1.0",
+      "license": "MIT",
+      "minHostVersion": "0.1.0",
+      "name": "密匣传书",
+      "permissions": [
+        "storage:self",
+        "files:self",
+        "cross-plugin:com.uoffice.notes:read",
+        "ai:register-tools",
+        "ai:register-skills",
+        "ai:read-active-context"
+      ],
+      "platforms": [
+        "windows",
+        "macos",
+        "android"
+      ],
+      "releasedAt": "2026-12-21T14:47:48.982Z",
+      "screenshots": [],
+      "sha256": "2c406426be21fa7a04464ad1493a694ff7c7f94e90d586e68fc223c29f9242e4",
+      "sizeBytes": 21614,
+      "tagline": "本地端到端加密文件与笔记传输插件：使用非对称公钥信封加密，仅指定接收人在其电脑的万能办公中可解密查看。",
+      "tags": [
+        "文档办公",
+        "AI",
+        "工具"
+      ],
+      "trustTier": "community",
+      "downloadUrl": "https://market.moyanlin.cn/mirror/releases/com.community.secure-share-0.1.0.uop"
     }
   ]
 }
