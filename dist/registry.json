@@ -1,7 +1,7 @@
 {
   "registryVersion": 1,
   "registryName": "Universal Office 官方插件市场",
-  "updatedAt": "2026-12-22T02:36:10.056Z",
+  "updatedAt": "2026-12-22T05:20:58.319Z",
   "plugins": [
     {
       "id": "com.uoffice.pomodoro",
@@ -225,7 +225,7 @@
         "工具"
       ],
       "trustTier": "community",
-      "downloadUrl": "https://market.moyanlin.cn/mirror/releases/com.community.secure-share-0.1.0.uop"
+      "downloadUrl": "https://market.universaloffice.cc/mirror/releases/com.community.secure-share-0.1.0.uop"
     }
   ]
 }
