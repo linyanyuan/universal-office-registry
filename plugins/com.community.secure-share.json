@@ -38,5 +38,7 @@
     "工具"
   ],
   "trustTier": "community",
-  "downloadUrl": "https://market.universaloffice.cc/mirror/releases/com.community.secure-share-0.1.0.uop"
+  "downloadUrl": "https://market.universaloffice.cc/mirror/releases/com.community.secure-share-0.1.0.uop",
+  "status": "yanked",
+  "yankedReason": "存在功能异常或报错；UI/UX 设计需优化"
 }
