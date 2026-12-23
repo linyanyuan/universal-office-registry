@@ -1,0 +1,45 @@
+{
+  "author": {
+    "name": "Community",
+    "verified": false
+  },
+  "category": "效率工具",
+  "changelog": "v0.1.0 发布",
+  "description": "用身份名片指定一人或多人，将文件、笔记和文字制成密件。自行转交后，接收人可核对发送者、预览内容或另存原件。支持身份备份、恢复与桌面名片浮窗。",
+  "hasAiSkills": true,
+  "hasAiTools": true,
+  "icon": "puzzle",
+  "id": "com.community.my-plugin",
+  "kind": "plugin",
+  "latestVersion": "0.1.0",
+  "license": "MIT",
+  "minHostVersion": "0.1.0",
+  "name": "密匣传书",
+  "permissions": [
+    "storage:self",
+    "ai:register-tools",
+    "ai:register-skills",
+    "ai:read-active-context",
+    "cross-plugin:com.uoffice.notes:read",
+    "files:.md,.txt,.json,.csv",
+    "ui:overlay-window"
+  ],
+  "platforms": [
+    "windows",
+    "macos",
+    "android"
+  ],
+  "releasedAt": "2026-12-23T14:00:55.737Z",
+  "screenshots": [],
+  "sha256": "f6224fa25f31e848b5871e119945da30a33a7cf987a513f27f5b22caa30425c1",
+  "sizeBytes": 26302,
+  "tagline": "用身份名片指定一人或多人，将文件、笔记和文字制成密件。自行转交后，接收人可核对发送者、预览内容或另存原件。支持身份备...",
+  "tags": [
+    "效率工具",
+    "AI",
+    "工具"
+  ],
+  "trustTier": "community",
+  "downloadUrl": "https://market.universaloffice.cc/mirror/releases/com.community.my-plugin-0.1.0.uop",
+  "iconUrl": "https://market.universaloffice.cc/mirror/assets/com.community.my-plugin/icon.svg"
+}
