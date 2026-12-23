@@ -9,7 +9,7 @@
   "description": "专为冬日与圣诞季打造的声明式水彩插画皮肤：日间以温润象牙雪纸留白配冬青红果、覆雪松枝、古金铃铛与顶边探头小驯鹿；夜间切换「壁炉夜雪」深松蓝底与暖琥珀烛光，配合通透毛玻璃面板兼顾节日氛围与长文可读性。纯本地矢量资源，零外链、零脚本、零权限。",
   "hasAiSkills": false,
   "hasAiTools": false,
-  "icon": "puzzle",
+  "icon": "palette",
   "id": "com.uoffice.theme.christmas-holly",
   "kind": "theme",
   "latestVersion": "1.0.0",
@@ -33,5 +33,12 @@
   ],
   "trustTier": "community",
   "downloadUrl": "https://market.universaloffice.cc/mirror/releases/com.uoffice.theme.christmas-holly-1.0.0.uop",
-  "iconUrl": "https://market.universaloffice.cc/mirror/assets/com.uoffice.theme.christmas-holly/icon.svg"
+  "iconUrl": "https://market.universaloffice.cc/mirror/assets/com.uoffice.theme.christmas-holly/icon.svg",
+  "previewSwatches": [
+    "#FAF2E6",
+    "#B82925",
+    "#2C6345",
+    "#D49E3B",
+    "#161E24"
+  ]
 }

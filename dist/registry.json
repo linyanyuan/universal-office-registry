@@ -1,7 +1,7 @@
 {
   "registryVersion": 1,
-  "registryName": "Universal Office 官方插件市场",
-  "updatedAt": "2026-12-23T08:11:40.953Z",
+  "registryName": "Universal Office 官方扩展市场",
+  "updatedAt": "2026-12-23T13:46:44.394Z",
   "plugins": [
     {
       "id": "com.uoffice.pomodoro",
@@ -228,6 +228,138 @@
       "downloadUrl": "https://market.universaloffice.cc/mirror/releases/com.community.secure-share-0.1.0.uop",
       "status": "yanked",
       "yankedReason": "存在功能异常或报错；UI/UX 设计需优化"
+    },
+    {
+      "author": {
+        "name": "Universal Office",
+        "url": "https://github.com/linyanyuan/universal-office-registry",
+        "verified": false
+      },
+      "category": "季节插画",
+      "changelog": "v1.0.0 发布",
+      "description": "专为冬日与圣诞季打造的声明式水彩插画皮肤：日间以温润象牙雪纸留白配冬青红果、覆雪松枝、古金铃铛与顶边探头小驯鹿；夜间切换「壁炉夜雪」深松蓝底与暖琥珀烛光，配合通透毛玻璃面板兼顾节日氛围与长文可读性。纯本地矢量资源，零外链、零脚本、零权限。",
+      "hasAiSkills": false,
+      "hasAiTools": false,
+      "icon": "palette",
+      "id": "com.uoffice.theme.christmas-holly",
+      "kind": "theme",
+      "latestVersion": "1.0.0",
+      "license": "MIT",
+      "minHostVersion": "0.2.22",
+      "name": "圣诞-冬青雪夜",
+      "permissions": [],
+      "platforms": [
+        "windows",
+        "macos",
+        "android"
+      ],
+      "releasedAt": "2026-12-23T11:30:08.596Z",
+      "screenshots": [],
+      "sha256": "a0bf2f8a53dedc372d545686242432206698145c8ef3fd17aa6c7fdbdbd85f63",
+      "sizeBytes": 8102,
+      "tagline": "专为冬日与圣诞季打造的声明式水彩插画皮肤：日间以温润象牙雪纸留白配冬青红果、覆雪松枝、古金铃铛与顶边探头小驯鹿；夜间...",
+      "tags": [
+        "季节插画",
+        "Theme"
+      ],
+      "trustTier": "community",
+      "downloadUrl": "https://market.universaloffice.cc/mirror/releases/com.uoffice.theme.christmas-holly-1.0.0.uop",
+      "iconUrl": "https://market.universaloffice.cc/mirror/assets/com.uoffice.theme.christmas-holly/icon.svg",
+      "previewSwatches": [
+        "#FAF2E6",
+        "#B82925",
+        "#2C6345",
+        "#D49E3B",
+        "#161E24"
+      ]
+    },
+    {
+      "author": {
+        "name": "Universal Office",
+        "url": "https://github.com/linyanyuan/universal-office-registry",
+        "verified": false
+      },
+      "category": "季节插画",
+      "changelog": "v1.0.0 发布",
+      "description": "为元旦与新年启航打造的轻奢水彩插画皮肤：日间以珍珠晨雾和香槟金辉铺陈明亮工作台，配细线香槟金烟花丝带、悬垂小星与朝霞浮云；夜间切换「午夜烟花」深暮靛蓝底与柔金星光散景，兼顾克制秩序与节日仪式感。纯本地矢量资源，零外链、零脚本、零权限。",
+      "hasAiSkills": false,
+      "hasAiTools": false,
+      "icon": "palette",
+      "id": "com.uoffice.theme.newyear-firstlight",
+      "kind": "theme",
+      "latestVersion": "1.0.0",
+      "license": "MIT",
+      "minHostVersion": "0.2.22",
+      "name": "新年-星辉初晓",
+      "permissions": [],
+      "platforms": [
+        "windows",
+        "macos",
+        "android"
+      ],
+      "releasedAt": "2026-12-23T11:30:52.018Z",
+      "screenshots": [],
+      "sha256": "dc29dc55d96393a161e1259621c6d8cd2781637ea0b0aaaba6be82e7ea7f35be",
+      "sizeBytes": 6790,
+      "tagline": "为元旦与新年启航打造的轻奢水彩插画皮肤：日间以珍珠晨雾和香槟金辉铺陈明亮工作台，配细线香槟金烟花丝带、悬垂小星与朝霞...",
+      "tags": [
+        "季节插画",
+        "Theme"
+      ],
+      "trustTier": "community",
+      "downloadUrl": "https://market.universaloffice.cc/mirror/releases/com.uoffice.theme.newyear-firstlight-1.0.0.uop",
+      "iconUrl": "https://market.universaloffice.cc/mirror/assets/com.uoffice.theme.newyear-firstlight/icon.svg",
+      "previewSwatches": [
+        "#F5F6FC",
+        "#3548B8",
+        "#D49E35",
+        "#ECEAF6",
+        "#111424"
+      ]
+    },
+    {
+      "author": {
+        "name": "Universal Office",
+        "url": "https://github.com/linyanyuan/universal-office-registry",
+        "verified": false
+      },
+      "category": "季节插画",
+      "changelog": "v1.0.0 发布",
+      "description": "以宋韵与故宫美学打造的新中式新春皮肤：日间取温润手工宣纸留白，右上角水墨红梅探枝垂挂朱砂金穗宫灯，顶边淡金祥云与左下红梅流云遥相呼应；夜间切换「宫夜灯火」沉稳乌漆底配暖灯琥珀微光与洒金星点，喜庆端庄而久看不累。纯本地矢量资源，零外链、零脚本、零权限。",
+      "hasAiSkills": false,
+      "hasAiTools": false,
+      "icon": "palette",
+      "id": "com.uoffice.theme.spring-crimson-gold",
+      "kind": "theme",
+      "latestVersion": "1.0.0",
+      "license": "MIT",
+      "minHostVersion": "0.2.22",
+      "name": "春节-朱韵鎏金",
+      "permissions": [],
+      "platforms": [
+        "windows",
+        "macos",
+        "android"
+      ],
+      "releasedAt": "2026-12-23T11:29:44.201Z",
+      "screenshots": [],
+      "sha256": "9576a9d3db8542339803de79d907052959aa95fb17a03b39933135edbf87a1a0",
+      "sizeBytes": 6621,
+      "tagline": "以宋韵与故宫美学打造的新中式新春皮肤：日间取温润手工宣纸留白，右上角水墨红梅探枝垂挂朱砂金穗宫灯，顶边淡金祥云与左下...",
+      "tags": [
+        "季节插画",
+        "Theme"
+      ],
+      "trustTier": "community",
+      "downloadUrl": "https://market.universaloffice.cc/mirror/releases/com.uoffice.theme.spring-crimson-gold-1.0.0.uop",
+      "iconUrl": "https://market.universaloffice.cc/mirror/assets/com.uoffice.theme.spring-crimson-gold/icon.svg",
+      "previewSwatches": [
+        "#FAF2E4",
+        "#B82320",
+        "#C8932E",
+        "#F4E4CE",
+        "#1E1212"
+      ]
     }
   ]
 }

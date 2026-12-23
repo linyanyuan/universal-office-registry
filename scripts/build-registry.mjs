@@ -38,8 +38,9 @@ entries.sort((a, b) => {
   const tierB = b.trustTier === "official" ? 0 : 1;
   if (tierA !== tierB) return tierA - tierB;
 
-  const kindA = a.kind === "skill" ? 1 : 0;
-  const kindB = b.kind === "skill" ? 1 : 0;
+  const kindRank = (k) => (k === "plugin" || !k ? 0 : k === "theme" ? 1 : 2);
+  const kindA = kindRank(a.kind);
+  const kindB = kindRank(b.kind);
   if (kindA !== kindB) return kindA - kindB;
 
   return String(a.id || "").localeCompare(String(b.id || ""));
@@ -47,7 +48,7 @@ entries.sort((a, b) => {
 
 const registry = {
   registryVersion: 1,
-  registryName: "Universal Office 官方插件市场",
+  registryName: "Universal Office 官方扩展市场",
   updatedAt: new Date().toISOString(),
   plugins: entries,
 };

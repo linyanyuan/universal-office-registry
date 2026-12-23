@@ -65,9 +65,11 @@ jobs:
                 console.warn(`[WARN] ${manifestPath} not found`);
               }
 
+              const escapedId = pluginId.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+              const releaseRe = new RegExp(`^${escapedId}-\\d+\\.\\d+\\.\\d+(?:[-.][0-9a-zA-Z.]+)?\\.uop$`);
               if (fs.existsSync("releases")) {
                 for (const file of fs.readdirSync("releases")) {
-                  if (file.startsWith(`${pluginId}-`) && file.endsWith(".uop")) {
+                  if (releaseRe.test(file)) {
                     const target = path.join("releases", file);
                     fs.rmSync(target, { force: true });
                     console.log(`[DELETE] Removed ${target}`);
@@ -131,4 +133,58 @@ jobs:
             MSG="${MSG} — ${MOD_REASON}"
           fi
           git commit -m "${MSG}"
-          git push origin HEAD:main
+          if ! git push origin HEAD:main; then
+            echo "Push failed; retrying after pull --rebase and registry rebuild..."
+            if ! git pull --rebase origin main; then
+              git rebase --abort || true
+              git fetch origin main
+              git rebase -X theirs origin/main
+            fi
+            node scripts/build-registry.mjs
+            git add -A
+            if ! git diff --cached --quiet; then
+              git commit --amend --no-edit
+            fi
+            git push origin HEAD:main
+          fi
+
+      - name: Sync D1 and purge Worker edge cache
+        env:
+          WORKER_ADMIN_URL: ${{ secrets.WORKER_ADMIN_URL }}
+          WORKER_ADMIN_TOKEN: ${{ secrets.WORKER_ADMIN_TOKEN }}
+          PLUGIN_ID: ${{ inputs.plugin_id }}
+          MOD_ACTION: ${{ inputs.action }}
+          MOD_REASON: ${{ inputs.reason }}
+        run: |
+          if [ -z "${WORKER_ADMIN_URL}" ] || [ -z "${WORKER_ADMIN_TOKEN}" ]; then
+            echo "WORKER_ADMIN_URL or WORKER_ADMIN_TOKEN not configured; skipping D1 sync."
+            exit 0
+          fi
+          BASE_URL="$(node -e '
+            const raw = String(process.env.WORKER_ADMIN_URL || "").trim();
+            const parsed = new URL(raw);
+            if (parsed.protocol !== "https:" && parsed.protocol !== "http:") {
+              throw new Error(`Unsupported WORKER_ADMIN_URL protocol: ${parsed.protocol}`);
+            }
+            console.log(parsed.origin);
+          ')"
+          PAYLOAD_FILE="$(mktemp)"
+          trap 'rm -f "${PAYLOAD_FILE}"' EXIT
+          node -e '
+            process.stdout.write(JSON.stringify({
+              pluginId: process.env.PLUGIN_ID || "",
+              action: process.env.MOD_ACTION || "",
+              reason: process.env.MOD_REASON || ""
+            }));
+          ' > "${PAYLOAD_FILE}"
+          ESCAPED_TOKEN="$(node -e '
+            const token = String(process.env.WORKER_ADMIN_TOKEN || "").replace(/[\r\n]+/g, "").trim();
+            process.stdout.write(token.replace(/\\/g, "\\\\").replace(/"/g, "\\\""));
+          ')"
+          printf 'header = "Authorization: Bearer %s"\n' "${ESCAPED_TOKEN}" | \
+            curl --fail-with-body --show-error --silent \
+              --connect-timeout 10 --max-time 30 --retry 2 --retry-connrefused \
+              -K - \
+              -X POST "${BASE_URL}/v1/admin/sync-d1" \
+              -H "Content-Type: application/json" \
+              --data-binary @"${PAYLOAD_FILE}"

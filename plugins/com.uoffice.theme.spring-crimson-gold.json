@@ -9,7 +9,7 @@
   "description": "以宋韵与故宫美学打造的新中式新春皮肤：日间取温润手工宣纸留白，右上角水墨红梅探枝垂挂朱砂金穗宫灯，顶边淡金祥云与左下红梅流云遥相呼应；夜间切换「宫夜灯火」沉稳乌漆底配暖灯琥珀微光与洒金星点，喜庆端庄而久看不累。纯本地矢量资源，零外链、零脚本、零权限。",
   "hasAiSkills": false,
   "hasAiTools": false,
-  "icon": "puzzle",
+  "icon": "palette",
   "id": "com.uoffice.theme.spring-crimson-gold",
   "kind": "theme",
   "latestVersion": "1.0.0",
@@ -33,5 +33,12 @@
   ],
   "trustTier": "community",
   "downloadUrl": "https://market.universaloffice.cc/mirror/releases/com.uoffice.theme.spring-crimson-gold-1.0.0.uop",
-  "iconUrl": "https://market.universaloffice.cc/mirror/assets/com.uoffice.theme.spring-crimson-gold/icon.svg"
+  "iconUrl": "https://market.universaloffice.cc/mirror/assets/com.uoffice.theme.spring-crimson-gold/icon.svg",
+  "previewSwatches": [
+    "#FAF2E4",
+    "#B82320",
+    "#C8932E",
+    "#F4E4CE",
+    "#1E1212"
+  ]
 }

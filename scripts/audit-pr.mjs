@@ -49,6 +49,175 @@ const ALLOWED_PR_PATH_RE =
 
 const FORBIDDEN_SKILL_CODE_RE = /\.(js|mjs|cjs|wasm|ts|tsx)$/i;
 const SKILL_MD_PATH_RE = /^skills\/[^/]+\/SKILL\.md$/;
+const THEME_JSON_PATH_RE = /^theme\/[^/]+\.json$/;
+const ALLOWED_THEME_EXT_RE = /\.(json|svg|png|webp|jpe?g|md)$/i;
+const MAX_THEME_PALETTE_BYTES = 256 * 1024;
+const MAX_THEME_ASSET_BYTES = 4 * 1024 * 1024;
+const THEME_ASSET_EXT_RE = /\.(svg|png|webp|jpe?g)$/i;
+const THEME_ASSET_SEGMENT_RE = /^[a-zA-Z0-9._-]+$/;
+const ALLOWED_ARTWORK_KEYS = new Set([
+  "backgroundImage",
+  "backgroundFit",
+  "backgroundOpacity",
+  "surfaceGlassOpacity",
+  "surfaceBlurPx",
+  "decorations",
+]);
+const ALLOWED_BACKGROUND_FITS = new Set(["cover", "contain", "tile"]);
+const ALLOWED_DECORATION_KEYS = new Set([
+  "slot",
+  "image",
+  "widthPx",
+  "opacity",
+  "offsetX",
+  "offsetY",
+]);
+const ALLOWED_DECORATION_SLOTS = new Set([
+  "top-left",
+  "top-center",
+  "top-right",
+  "bottom-left",
+  "bottom-center",
+  "bottom-right",
+  "brand-badge",
+]);
+
+function isPlainObject(v) {
+  return typeof v === "object" && v !== null && !Array.isArray(v);
+}
+
+function isFiniteNumberInRange(v, min, max) {
+  return typeof v === "number" && Number.isFinite(v) && v >= min && v <= max;
+}
+
+function isSafeThemeAssetPath(p) {
+  if (typeof p !== "string" || p.length < 1 || p.length > 160) return false;
+  if (!p.startsWith("assets/")) return false;
+  if (
+    p.includes("..") ||
+    p.includes("\\") ||
+    p.includes(":") ||
+    p.includes("?") ||
+    p.includes("#") ||
+    p.includes("//")
+  ) {
+    return false;
+  }
+  const segments = p.split("/");
+  if (segments.length < 2) return false;
+  for (const seg of segments) {
+    if (!THEME_ASSET_SEGMENT_RE.test(seg)) return false;
+  }
+  const fileName = segments[segments.length - 1];
+  if (fileName.startsWith(".")) return false;
+  return THEME_ASSET_EXT_RE.test(fileName);
+}
+
+function validateThemeArtwork(artwork, zipEntries, label, hardErrors) {
+  if (!isPlainObject(artwork)) {
+    hardErrors.push(`${label} artwork 必须为普通对象`);
+    return;
+  }
+  for (const k of Object.keys(artwork)) {
+    if (!ALLOWED_ARTWORK_KEYS.has(k)) {
+      hardErrors.push(`${label} artwork 包含不支持的字段 "${k}"`);
+    }
+  }
+  if (artwork.backgroundImage !== undefined) {
+    if (!isSafeThemeAssetPath(artwork.backgroundImage)) {
+      hardErrors.push(`${label} artwork.backgroundImage 资源路径不安全: "${String(artwork.backgroundImage)}"`);
+    } else if (!zipEntries.has(artwork.backgroundImage)) {
+      hardErrors.push(`${label} artwork.backgroundImage 指向的资源不存在: "${artwork.backgroundImage}"`);
+    } else if (zipEntries.get(artwork.backgroundImage).length > MAX_THEME_ASSET_BYTES) {
+      hardErrors.push(`${label} artwork.backgroundImage "${artwork.backgroundImage}" 超过 4 MB 上限`);
+    }
+  }
+  if (artwork.backgroundFit !== undefined && !ALLOWED_BACKGROUND_FITS.has(artwork.backgroundFit)) {
+    hardErrors.push(`${label} artwork.backgroundFit 仅允许 cover / contain / tile`);
+  }
+  if (artwork.backgroundOpacity !== undefined && !isFiniteNumberInRange(artwork.backgroundOpacity, 0, 1)) {
+    hardErrors.push(`${label} artwork.backgroundOpacity 必须为 0..1 的有限数值`);
+  }
+  if (artwork.surfaceGlassOpacity !== undefined && !isFiniteNumberInRange(artwork.surfaceGlassOpacity, 0.5, 1)) {
+    hardErrors.push(`${label} artwork.surfaceGlassOpacity 必须为 0.5..1 的有限数值`);
+  }
+  if (artwork.surfaceBlurPx !== undefined && !isFiniteNumberInRange(artwork.surfaceBlurPx, 0, 24)) {
+    hardErrors.push(`${label} artwork.surfaceBlurPx 必须为 0..24 的有限数值`);
+  }
+  if (artwork.decorations !== undefined) {
+    if (!Array.isArray(artwork.decorations)) {
+      hardErrors.push(`${label} artwork.decorations 必须为数组`);
+    } else if (artwork.decorations.length > 6) {
+      hardErrors.push(`${label} artwork.decorations 数量超过上限 (6)`);
+    } else {
+      for (let i = 0; i < artwork.decorations.length; i += 1) {
+        const deco = artwork.decorations[i];
+        const decoLabel = `${label} artwork.decorations[${i}]`;
+        if (!isPlainObject(deco)) {
+          hardErrors.push(`${decoLabel} 必须为普通对象`);
+          continue;
+        }
+        for (const dk of Object.keys(deco)) {
+          if (!ALLOWED_DECORATION_KEYS.has(dk)) {
+            hardErrors.push(`${decoLabel} 包含不支持的字段 "${dk}"`);
+          }
+        }
+        if (typeof deco.slot !== "string" || !ALLOWED_DECORATION_SLOTS.has(deco.slot)) {
+          hardErrors.push(`${decoLabel}.slot "${String(deco.slot)}" 不在允许的挂饰槽位内`);
+        }
+        if (!isSafeThemeAssetPath(deco.image)) {
+          hardErrors.push(`${decoLabel}.image 资源路径不安全: "${String(deco.image)}"`);
+        } else if (!zipEntries.has(deco.image)) {
+          hardErrors.push(`${decoLabel}.image 指向的资源不存在: "${deco.image}"`);
+        } else if (zipEntries.get(deco.image).length > MAX_THEME_ASSET_BYTES) {
+          hardErrors.push(`${decoLabel}.image "${deco.image}" 超过 4 MB 上限`);
+        }
+        if (deco.widthPx !== undefined && !isFiniteNumberInRange(deco.widthPx, 16, 420)) {
+          hardErrors.push(`${decoLabel}.widthPx 必须为 16..420 的有限数值`);
+        }
+        if (deco.opacity !== undefined && !isFiniteNumberInRange(deco.opacity, 0.05, 1)) {
+          hardErrors.push(`${decoLabel}.opacity 必须为 0.05..1 的有限数值`);
+        }
+        if (deco.offsetX !== undefined && !isFiniteNumberInRange(deco.offsetX, -64, 64)) {
+          hardErrors.push(`${decoLabel}.offsetX 必须为 -64..64 的有限数值`);
+        }
+        if (deco.offsetY !== undefined && !isFiniteNumberInRange(deco.offsetY, -64, 64)) {
+          hardErrors.push(`${decoLabel}.offsetY 必须为 -64..64 的有限数值`);
+        }
+      }
+    }
+  }
+}
+function isSafeColorLiteral(raw) {
+  if (typeof raw !== "string") return false;
+  const s = raw.trim();
+  if (s.startsWith("#")) {
+    const hex = s.slice(1);
+    return (hex.length === 3 || hex.length === 4 || hex.length === 6 || hex.length === 8) && /^[0-9a-fA-F]+$/.test(hex);
+  }
+  const lower = s.toLowerCase();
+  for (const [prefix, allowAngle] of [["rgb(", false], ["rgba(", false], ["hsl(", true], ["hsla(", true], ["oklch(", true]]) {
+    if (lower.startsWith(prefix) && lower.endsWith(")")) {
+      const inner = lower.slice(prefix.length, -1).trim();
+      if (!inner || inner.includes("//") || inner.includes(",,") || inner.includes("..") || !/[0-9]/.test(inner)) return false;
+      const cleaned = allowAngle
+        ? inner.replaceAll("grad", "").replaceAll("turn", "").replaceAll("deg", "").replaceAll("rad", "").replaceAll("none", "0")
+        : inner.replaceAll("none", "0");
+      if (!/[0-9]/.test(cleaned)) return false;
+      return /^[0-9.%,/\s]+$/.test(cleaned);
+    }
+  }
+  return false;
+}
+const REQUIRED_THEME_KEYS = [
+  "bgApp", "bgSurface", "bgSubtle", "bgMuted", "border",
+  "textPrimary", "textSecondary", "textMuted", "accent",
+];
+const ALLOWED_THEME_KEYS = new Set([
+  ...REQUIRED_THEME_KEYS,
+  "bgHigh", "bgHighest", "accentSoft", "accentContainer",
+  "onAccentContainer", "success", "warning", "error",
+]);
 const FORBIDDEN_NODE_IMPORT_RE =
   /(?:\bfrom\s+|\bimport\s*\(\s*|\bimport\s+|\brequire\s*\(\s*)['"](?:node:)?(?:fs|path|os|child_process|crypto|http|https|net|tls|worker_threads)(?:\/[^'"]*)?['"]/;
 
@@ -290,8 +459,11 @@ function readZipEntries(buf) {
     cdOffset += 46 + nameLen + extraLen + commentLen;
     if (name.endsWith("/")) continue;
 
-    if (name.startsWith("/") || name.includes("\0") || name.split("/").includes("..")) {
+    if (name.startsWith("/") || name.includes("\0") || name.includes(":") || name.split("/").includes("..")) {
       throw new Error(`Illegal ZIP entry path: ${name}`);
+    }
+    if (entries.has(name)) {
+      throw new Error(`Duplicate ZIP entry path: ${name}`);
     }
 
     if (buf.readUInt32LE(localHeaderOffset) !== 0x04034b50) {
@@ -422,8 +594,22 @@ function getFileFromBase(relPath) {
 }
 
 function checkSvgSafe(svgText, label, hardErrors) {
-  if (/<script\b/i.test(svgText) || /\bon[a-z]+\s*=/i.test(svgText) || /javascript:/i.test(svgText)) {
-    hardErrors.push(`${label}: SVG 图标包含可执行脚本或事件属性，已拦截`);
+  const s = String(svgText || "");
+  if (
+    /<script\b/i.test(s) ||
+    /<foreignObject\b/i.test(s) ||
+    /<(?:animate|set)\b/i.test(s) ||
+    /\bon[a-z]+\s*=/i.test(s) ||
+    /\bxlink:href\s*=/i.test(s) ||
+    /javascript:/i.test(s) ||
+    /vbscript:/i.test(s) ||
+    /data\s*:\s*text\/html/i.test(s) ||
+    /<!DOCTYPE\b/i.test(s) ||
+    /<!ENTITY\b/i.test(s) ||
+    /@import\b/i.test(s) ||
+    /url\s*\(\s*['"]?(?!#)/i.test(s)
+  ) {
+    hardErrors.push(`${label}: SVG 图标包含可执行脚本、外部引用或高危属性，已拦截`);
   }
 }
 
@@ -596,9 +782,97 @@ function main() {
     }
 
     const isSkill = entry.kind === "skill" || packedManifest.kind === "skill";
+    const isTheme = entry.kind === "theme" || packedManifest.kind === "theme";
     const staticHits = [];
 
-    if (isSkill) {
+    if (isTheme) {
+      if (entry.kind !== "theme" || packedManifest.kind !== "theme") {
+        hardErrors.push(
+          `${pluginId}: 纯主题包的市场清单与内部 manifest.json 必须同时声明 kind: "theme"`
+        );
+      }
+      if (perms.length > 0 || packedPerms.length > 0) {
+        hardErrors.push(
+          `${pluginId}: 纯主题包严禁申请任何运行时权限（permissions 必须为空）`
+        );
+      }
+      const forbiddenFiles = [];
+      for (const [entryName, content] of zipEntries.entries()) {
+        const lower = entryName.toLowerCase();
+        if (lower.endsWith(".svg")) {
+          checkSvgSafe(content.toString("utf8"), `${uopRel}!${entryName}`, hardErrors);
+        }
+        if (
+          FORBIDDEN_SKILL_CODE_RE.test(lower) ||
+          lower.startsWith("ui/") ||
+          !ALLOWED_THEME_EXT_RE.test(lower)
+        ) {
+          forbiddenFiles.push(entryName);
+        }
+      }
+      if (forbiddenFiles.length > 0) {
+        hardErrors.push(
+          `${pluginId}: 纯主题包包含禁止的文件或 ui/ 目录：${forbiddenFiles.join(", ")}`
+        );
+      }
+      const themes = packedManifest.contributes?.themes;
+      if (!Array.isArray(themes) || themes.length === 0) {
+        hardErrors.push(`${pluginId}: 纯主题包缺少 contributes.themes 声明`);
+      } else {
+        for (const th of themes) {
+          if (th?.previewSwatches !== undefined) {
+            if (
+              !Array.isArray(th.previewSwatches) ||
+              th.previewSwatches.length < 2 ||
+              th.previewSwatches.length > 5 ||
+              !th.previewSwatches.every((sw) => isSafeColorLiteral(sw))
+            ) {
+              hardErrors.push(`${pluginId}: 主题 previewSwatches 必须为 2~5 个安全色值字符串`);
+            }
+          }
+          const modes = th?.modes;
+          if (!modes || (!modes.light && !modes.dark)) {
+            hardErrors.push(`${pluginId}: 主题条目缺少 modes.light 或 modes.dark`);
+            continue;
+          }
+          for (const m of ["light", "dark"]) {
+            const p = modes[m];
+            if (p === undefined) continue;
+            if (typeof p !== "string" || !THEME_JSON_PATH_RE.test(p) || !zipEntries.has(p)) {
+              hardErrors.push(`${pluginId}: 缺少或非法的主题色板文件 ${p}`);
+              continue;
+            }
+            const palBuf = zipEntries.get(p);
+            if (palBuf.length > MAX_THEME_PALETTE_BYTES) {
+              hardErrors.push(`${pluginId}: 主题色板 ${p} 超过 256 KB 上限`);
+              continue;
+            }
+            try {
+              const pal = JSON.parse(palBuf.toString("utf8"));
+              if (pal.mode !== m || !pal.colors || typeof pal.colors !== "object" || Array.isArray(pal.colors)) {
+                hardErrors.push(`${pluginId}: 主题色板 ${p} 结构或 mode 无效`);
+                continue;
+              }
+              for (const rk of REQUIRED_THEME_KEYS) {
+                if (typeof pal.colors[rk] !== "string" || !pal.colors[rk].trim()) {
+                  hardErrors.push(`${pluginId}: 主题色板 ${p} 缺少必填字段 ${rk}`);
+                }
+              }
+              for (const [k, v] of Object.entries(pal.colors)) {
+                if (!ALLOWED_THEME_KEYS.has(k) || !isSafeColorLiteral(v)) {
+                  hardErrors.push(`${pluginId}: 主题色板 ${p} 含非法颜色值 ${k}: ${String(v)}`);
+                }
+              }
+              if (pal.artwork !== undefined) {
+                validateThemeArtwork(pal.artwork, zipEntries, `${pluginId}: 主题色板 ${p}`, hardErrors);
+              }
+            } catch (err) {
+              hardErrors.push(`${pluginId}: 主题色板 ${p} JSON 解析失败 (${err.message})`);
+            }
+          }
+        }
+      }
+    } else if (isSkill) {
       if (entry.kind !== "skill" || packedManifest.kind !== "skill") {
         hardErrors.push(
           `${pluginId}: 纯 AI 技能包的市场清单与内部 manifest.json 必须同时声明 kind: "skill"`
@@ -693,7 +967,7 @@ function main() {
     auditedPlugins.push({
       id: pluginId,
       version,
-      kind: isSkill ? "skill" : "plugin",
+      kind: isTheme ? "theme" : isSkill ? "skill" : "plugin",
       perms,
       highRiskPerms,
       staticHits,
@@ -721,7 +995,8 @@ function main() {
     lines.push("| :--- | :--- | :--- | :--- | :--- |");
     for (const p of auditedPlugins) {
       const pStr = p.perms.length > 0 ? p.perms.map((x) => `\`${x}\``).join(", ") : "无";
-      const kindLabel = p.kind === "skill" ? "纯 AI 技能" : "功能插件";
+      const kindLabel =
+        p.kind === "skill" ? "纯 AI 技能" : p.kind === "theme" ? "外观主题" : "应用";
       const tier =
         p.highRiskPerms.length > 0 || p.staticHits.length > 0 ? "需人工复核" : "低风险";
       lines.push(`| \`${p.id}\` | ${kindLabel} | \`v${p.version}\` | ${pStr} | ${tier} |`);

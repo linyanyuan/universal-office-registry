@@ -9,7 +9,7 @@
   "description": "为元旦与新年启航打造的轻奢水彩插画皮肤：日间以珍珠晨雾和香槟金辉铺陈明亮工作台，配细线香槟金烟花丝带、悬垂小星与朝霞浮云；夜间切换「午夜烟花」深暮靛蓝底与柔金星光散景，兼顾克制秩序与节日仪式感。纯本地矢量资源，零外链、零脚本、零权限。",
   "hasAiSkills": false,
   "hasAiTools": false,
-  "icon": "puzzle",
+  "icon": "palette",
   "id": "com.uoffice.theme.newyear-firstlight",
   "kind": "theme",
   "latestVersion": "1.0.0",
@@ -33,5 +33,12 @@
   ],
   "trustTier": "community",
   "downloadUrl": "https://market.universaloffice.cc/mirror/releases/com.uoffice.theme.newyear-firstlight-1.0.0.uop",
-  "iconUrl": "https://market.universaloffice.cc/mirror/assets/com.uoffice.theme.newyear-firstlight/icon.svg"
+  "iconUrl": "https://market.universaloffice.cc/mirror/assets/com.uoffice.theme.newyear-firstlight/icon.svg",
+  "previewSwatches": [
+    "#F5F6FC",
+    "#3548B8",
+    "#D49E35",
+    "#ECEAF6",
+    "#111424"
+  ]
 }
