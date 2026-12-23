@@ -1,0 +1,37 @@
+{
+  "author": {
+    "name": "Universal Office",
+    "url": "https://github.com/linyanyuan/universal-office-registry",
+    "verified": false
+  },
+  "category": "季节插画",
+  "changelog": "v1.0.0 发布",
+  "description": "为元旦与新年启航打造的轻奢水彩插画皮肤：日间以珍珠晨雾和香槟金辉铺陈明亮工作台，配细线香槟金烟花丝带、悬垂小星与朝霞浮云；夜间切换「午夜烟花」深暮靛蓝底与柔金星光散景，兼顾克制秩序与节日仪式感。纯本地矢量资源，零外链、零脚本、零权限。",
+  "hasAiSkills": false,
+  "hasAiTools": false,
+  "icon": "puzzle",
+  "id": "com.uoffice.theme.newyear-firstlight",
+  "kind": "theme",
+  "latestVersion": "1.0.0",
+  "license": "MIT",
+  "minHostVersion": "0.2.22",
+  "name": "新年-星辉初晓",
+  "permissions": [],
+  "platforms": [
+    "windows",
+    "macos",
+    "android"
+  ],
+  "releasedAt": "2026-12-23T11:30:52.018Z",
+  "screenshots": [],
+  "sha256": "dc29dc55d96393a161e1259621c6d8cd2781637ea0b0aaaba6be82e7ea7f35be",
+  "sizeBytes": 6790,
+  "tagline": "为元旦与新年启航打造的轻奢水彩插画皮肤：日间以珍珠晨雾和香槟金辉铺陈明亮工作台，配细线香槟金烟花丝带、悬垂小星与朝霞...",
+  "tags": [
+    "季节插画",
+    "Theme"
+  ],
+  "trustTier": "community",
+  "downloadUrl": "https://market.universaloffice.cc/mirror/releases/com.uoffice.theme.newyear-firstlight-1.0.0.uop",
+  "iconUrl": "https://market.universaloffice.cc/mirror/assets/com.uoffice.theme.newyear-firstlight/icon.svg"
+}
