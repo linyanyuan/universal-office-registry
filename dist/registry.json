@@ -1,7 +1,7 @@
 {
   "registryVersion": 1,
   "registryName": "Universal Office 官方扩展市场",
-  "updatedAt": "2026-12-23T13:46:57.605Z",
+  "updatedAt": "2026-12-23T13:56:02.570Z",
   "plugins": [
     {
       "id": "com.uoffice.pomodoro",
@@ -240,20 +240,20 @@
       "description": "专为冬日与圣诞季打造的声明式水彩插画皮肤：日间以温润象牙雪纸留白配冬青红果、覆雪松枝、古金铃铛与顶边探头小驯鹿；夜间切换「壁炉夜雪」深松蓝底与暖琥珀烛光，配合通透毛玻璃面板兼顾节日氛围与长文可读性。纯本地矢量资源，零外链、零脚本、零权限。",
       "hasAiSkills": false,
       "hasAiTools": false,
-      "icon": "palette",
+      "icon": "puzzle",
       "id": "com.uoffice.theme.christmas-holly",
       "kind": "theme",
       "latestVersion": "1.0.0",
       "license": "MIT",
       "minHostVersion": "0.2.22",
-      "name": "圣诞-冬青雪夜",
+      "name": "冬青雪夜",
       "permissions": [],
       "platforms": [
         "windows",
         "macos",
         "android"
       ],
-      "releasedAt": "2026-12-23T11:30:08.596Z",
+      "releasedAt": "2026-12-23T13:55:47.264Z",
       "screenshots": [],
       "sha256": "a0bf2f8a53dedc372d545686242432206698145c8ef3fd17aa6c7fdbdbd85f63",
       "sizeBytes": 8102,
@@ -264,14 +264,7 @@
       ],
       "trustTier": "community",
       "downloadUrl": "https://market.universaloffice.cc/mirror/releases/com.uoffice.theme.christmas-holly-1.0.0.uop",
-      "iconUrl": "https://market.universaloffice.cc/mirror/assets/com.uoffice.theme.christmas-holly/icon.svg",
-      "previewSwatches": [
-        "#FAF2E6",
-        "#B82925",
-        "#2C6345",
-        "#D49E3B",
-        "#161E24"
-      ]
+      "iconUrl": "https://market.universaloffice.cc/mirror/assets/com.uoffice.theme.christmas-holly/icon.svg"
     },
     {
       "author": {
