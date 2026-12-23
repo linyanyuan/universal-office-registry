@@ -1,0 +1,37 @@
+{
+  "author": {
+    "name": "Universal Office",
+    "url": "https://github.com/linyanyuan/universal-office-registry",
+    "verified": false
+  },
+  "category": "品牌配色",
+  "changelog": "v1.0.0 发布",
+  "description": "以清冽微蓝云白画布承载深海靛青文字，用高辨识度电光靛蓝点亮核心动作与关键数据指标；夜间切换为深蓝丝绒暗色表面，在表格对账、商业方案与日常协同中展现利落专业的品牌质感。纯声明式主题包，零脚本、零权限。",
+  "hasAiSkills": false,
+  "hasAiTools": false,
+  "icon": "puzzle",
+  "id": "com.uoffice.theme.fintech-indigo",
+  "kind": "theme",
+  "latestVersion": "1.0.0",
+  "license": "MIT",
+  "minHostVersion": "0.2.22",
+  "name": "电光靛蓝",
+  "permissions": [],
+  "platforms": [
+    "windows",
+    "macos",
+    "android"
+  ],
+  "releasedAt": "2026-12-23T13:57:00.504Z",
+  "screenshots": [],
+  "sha256": "39820cd1c5f2280e66800036270d4b79b4aceb0ca271436828b79c0fc71df6de",
+  "sizeBytes": 1881,
+  "tagline": "以清冽微蓝云白画布承载深海靛青文字，用高辨识度电光靛蓝点亮核心动作与关键数据指标；夜间切换为深蓝丝绒暗色表面，在表格...",
+  "tags": [
+    "品牌配色",
+    "Theme"
+  ],
+  "trustTier": "community",
+  "downloadUrl": "https://market.universaloffice.cc/mirror/releases/com.uoffice.theme.fintech-indigo-1.0.0.uop",
+  "iconUrl": "https://market.universaloffice.cc/mirror/assets/com.uoffice.theme.fintech-indigo/icon.svg"
+}
