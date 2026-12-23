@@ -1,7 +1,7 @@
 {
   "registryVersion": 1,
   "registryName": "Universal Office 官方扩展市场",
-  "updatedAt": "2026-12-23T14:01:24.745Z",
+  "updatedAt": "2026-12-23T14:53:33.668Z",
   "plugins": [
     {
       "id": "com.uoffice.pomodoro",
@@ -229,50 +229,6 @@
       "trustTier": "community",
       "downloadUrl": "https://market.universaloffice.cc/mirror/releases/com.community.my-plugin-0.1.0.uop",
       "iconUrl": "https://market.universaloffice.cc/mirror/assets/com.community.my-plugin/icon.svg"
-    },
-    {
-      "author": {
-        "name": "测试",
-        "verified": false
-      },
-      "category": "思维工具",
-      "changelog": "v0.1.0 发布",
-      "description": "本地端到端加密文件与笔记传输插件：使用非对称公钥信封加密，仅指定接收人在其电脑的万能办公中可解密查看。",
-      "hasAiSkills": true,
-      "hasAiTools": true,
-      "icon": "file-badge",
-      "id": "com.community.secure-share",
-      "latestVersion": "0.1.0",
-      "license": "MIT",
-      "minHostVersion": "0.1.0",
-      "name": "密匣传书",
-      "permissions": [
-        "storage:self",
-        "files:self",
-        "cross-plugin:com.uoffice.notes:read",
-        "ai:register-tools",
-        "ai:register-skills",
-        "ai:read-active-context"
-      ],
-      "platforms": [
-        "windows",
-        "macos",
-        "android"
-      ],
-      "releasedAt": "2026-12-21T14:47:48.982Z",
-      "screenshots": [],
-      "sha256": "2c406426be21fa7a04464ad1493a694ff7c7f94e90d586e68fc223c29f9242e4",
-      "sizeBytes": 21614,
-      "tagline": "本地端到端加密文件与笔记传输插件：使用非对称公钥信封加密，仅指定接收人在其电脑的万能办公中可解密查看。",
-      "tags": [
-        "文档办公",
-        "AI",
-        "工具"
-      ],
-      "trustTier": "community",
-      "downloadUrl": "https://market.universaloffice.cc/mirror/releases/com.community.secure-share-0.1.0.uop",
-      "status": "yanked",
-      "yankedReason": "存在功能异常或报错；UI/UX 设计需优化"
     },
     {
       "author": {
