@@ -1,7 +1,7 @@
 {
   "registryVersion": 1,
   "registryName": "Universal Office 官方插件市场",
-  "updatedAt": "2026-12-22T05:21:12.632Z",
+  "updatedAt": "2026-12-23T06:59:39.730Z",
   "plugins": [
     {
       "id": "com.uoffice.pomodoro",
@@ -225,7 +225,9 @@
         "工具"
       ],
       "trustTier": "community",
-      "downloadUrl": "https://market.universaloffice.cc/mirror/releases/com.community.secure-share-0.1.0.uop"
+      "downloadUrl": "https://market.universaloffice.cc/mirror/releases/com.community.secure-share-0.1.0.uop",
+      "status": "yanked",
+      "yankedReason": "UI/UX 设计需优化；存在功能异常或报错"
     }
   ]
 }
