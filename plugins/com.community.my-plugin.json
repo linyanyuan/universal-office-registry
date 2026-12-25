@@ -4,7 +4,7 @@
     "verified": false
   },
   "category": "效率工具",
-  "changelog": "v0.2.0 \n选择已配对设备后直接发送，逐设备加密并分别显示送达、已读、待确认、取消和过期状态。\n内网 IP 直连，使用 Go 伴随端、一次性码或二维码、双向确认和 TLS。\n自托管互联网中转，使用 Node.js 24 + SQLite，没有接入第三方商业中转。默认包不启用互联网，设置自己的 UO_RELAY_ORIGIN 后才锁定对应 HTTPS 域名权限。\n收件箱、发件箱、设备指纹与线路确认、互联网上传前确认、取消与续传、可选已读回执。\n服务端在读取、分页、下载、写入分片和确认前按已授权设备过滤。未授权设备不会阻塞其他联系人，也不会发生下载、写入或回执。\n插件、客户端、内网端、中转端以及 Windows 伴随端均已打包并生成 SHA-256。",
+  "changelog": "v0.3.0\n打通互联网发生密匣",
   "description": "为已配对设备分别加密，查看逐人投递与签收状态。支持本机归档、内网接收端和可配置的互联网中转，保留离线密件与名片。",
   "hasAiSkills": true,
   "hasAiTools": true,
@@ -23,17 +23,17 @@
     "cross-plugin:com.uoffice.notes:read",
     "files:.md,.txt,.json,.csv",
     "ui:overlay-window",
-    "net:http:127.0.0.1"
+    "net:http:*"
   ],
   "platforms": [
     "windows",
     "macos",
     "android"
   ],
-  "releasedAt": "2026-12-24T14:57:23.116Z",
+  "releasedAt": "2026-12-25T02:59:13.773Z",
   "screenshots": [],
-  "sha256": "f1c5f2b9e3a3001cfeb1e56b16b5d2c59dc76683bf3e23ab7bf6f27cdd3f6073",
-  "sizeBytes": 67715,
+  "sha256": "0b9532daf302a7fc712b6ec61b9b8aba2b8750aa60ffab2050026779a6c5377f",
+  "sizeBytes": 71202,
   "tagline": "为已配对设备分别加密，查看逐人投递与签收状态。支持本机归档、内网接收端和可配置的互联网中转，保留离线密件与名片。",
   "tags": [
     "效率工具",
