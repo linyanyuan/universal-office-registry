@@ -1,7 +1,7 @@
 {
   "registryVersion": 1,
   "registryName": "Universal Office 官方扩展市场",
-  "updatedAt": "2026-12-25T02:59:38.072Z",
+  "updatedAt": "2026-12-25T04:54:00.646Z",
   "plugins": [
     {
       "id": "com.uoffice.pomodoro",
@@ -191,14 +191,14 @@
         "verified": false
       },
       "category": "效率工具",
-      "changelog": "v0.3.0\n打通互联网发生密匣",
-      "description": "为已配对设备分别加密，查看逐人投递与签收状态。支持本机归档、内网接收端和可配置的互联网中转，保留离线密件与名片。",
+      "changelog": "v0.3.0 发布",
+      "description": "为已配对设备分别加密，查看逐人投递与签收状态。支持一键开启官方互联网中转、自建中转切换、内网接收端与离线密件名片。",
       "hasAiSkills": true,
       "hasAiTools": true,
       "icon": "puzzle",
       "id": "com.community.my-plugin",
       "kind": "plugin",
-      "latestVersion": "0.2.0",
+      "latestVersion": "0.3.0",
       "license": "MIT",
       "minHostVersion": "0.1.0",
       "name": "密匣传书",
@@ -217,18 +217,18 @@
         "macos",
         "android"
       ],
-      "releasedAt": "2026-12-25T02:59:13.773Z",
+      "releasedAt": "2026-12-25T04:53:49.330Z",
       "screenshots": [],
-      "sha256": "0b9532daf302a7fc712b6ec61b9b8aba2b8750aa60ffab2050026779a6c5377f",
-      "sizeBytes": 71202,
-      "tagline": "为已配对设备分别加密，查看逐人投递与签收状态。支持本机归档、内网接收端和可配置的互联网中转，保留离线密件与名片。",
+      "sha256": "0119d6412f67e2f557a14e7d5eda6d1a73aa1b1e3b02830c3c6c975e2d0d76e9",
+      "sizeBytes": 76051,
+      "tagline": "为已配对设备分别加密，查看逐人投递与签收状态。支持一键开启官方互联网中转、自建中转切换、内网接收端与离线密件名片。",
       "tags": [
         "效率工具",
         "AI",
         "工具"
       ],
       "trustTier": "community",
-      "downloadUrl": "https://market.universaloffice.cc/mirror/releases/com.community.my-plugin-0.2.0.uop",
+      "downloadUrl": "https://market.universaloffice.cc/mirror/releases/com.community.my-plugin-0.3.0.uop",
       "iconUrl": "https://market.universaloffice.cc/mirror/assets/com.community.my-plugin/icon.svg"
     },
     {
