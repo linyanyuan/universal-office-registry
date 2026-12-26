@@ -4,14 +4,14 @@
     "verified": false
   },
   "category": "效率工具",
-  "changelog": "v1.2.1 优化移动端适配",
+  "changelog": "v1.3.0 发布",
   "description": "从一段话整理多项待办。桌面便签可直接勾选，置顶卡片绳默认允许鼠标穿透。",
   "hasAiSkills": true,
   "hasAiTools": true,
   "icon": "puzzle",
   "id": "com.community.todo",
   "kind": "plugin",
-  "latestVersion": "1.2.1",
+  "latestVersion": "1.3.0",
   "license": "MIT",
   "minHostVersion": "0.1.0",
   "name": "TODO待办",
@@ -22,17 +22,18 @@
     "ai:read-active-context",
     "files:.json",
     "ui:overlay-window",
-    "ai:invoke"
+    "ai:invoke",
+    "notifications:schedule"
   ],
   "platforms": [
     "windows",
     "macos",
     "android"
   ],
-  "releasedAt": "2026-12-26T13:00:22.164Z",
+  "releasedAt": "2026-12-26T14:49:04.621Z",
   "screenshots": [],
-  "sha256": "f825c592b712d5c4ff6367b26cd07d987c35ed311255147c8d5eef6251dbfea7",
-  "sizeBytes": 35105,
+  "sha256": "69f7b2da8e27138a57c0f78024bec1664683449b46d811004e333ded01964f98",
+  "sizeBytes": 51593,
   "tagline": "从一段话整理多项待办。桌面便签可直接勾选，置顶卡片绳默认允许鼠标穿透。",
   "tags": [
     "效率工具",
@@ -40,6 +41,6 @@
     "工具"
   ],
   "trustTier": "community",
-  "downloadUrl": "https://market.universaloffice.cc/mirror/releases/com.community.todo-1.2.1.uop",
+  "downloadUrl": "https://market.universaloffice.cc/mirror/releases/com.community.todo-1.3.0.uop",
   "iconUrl": "https://market.universaloffice.cc/mirror/assets/com.community.todo/icon.svg"
 }
