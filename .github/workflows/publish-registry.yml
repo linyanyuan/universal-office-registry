@@ -23,15 +23,17 @@ jobs:
           node-version: "22"
       - name: Verify all plugin submissions
         run: node scripts/verify-submission.mjs
+      - name: Prune obsolete release archives (keep latest 2)
+        run: node scripts/prune-old-releases.mjs --keep 2
       - name: Build dist/registry.json
         run: node scripts/build-registry.mjs
-      - name: Commit updated dist/registry.json if changed
+      - name: Commit updated registry index and pruned releases if changed
         run: |
-          if ! git diff --quiet dist/registry.json; then
+          if [ -n "$(git status --porcelain dist/registry.json releases)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add dist/registry.json
-            git commit -m "chore(registry): rebuild dist/registry.json"
+            git add -A dist/registry.json releases
+            git commit -m "chore(registry): rebuild index and prune obsolete releases"
             if ! git push origin HEAD:main; then
               echo "Push failed; retrying after pull --rebase and registry rebuild..."
               if ! git pull --rebase origin main; then
@@ -39,8 +41,9 @@ jobs:
                 git fetch origin main
                 git rebase -X theirs origin/main
               fi
+              node scripts/prune-old-releases.mjs --keep 2
               node scripts/build-registry.mjs
-              git add dist/registry.json
+              git add -A dist/registry.json releases
               if ! git diff --cached --quiet; then
                 git commit --amend --no-edit
               fi
