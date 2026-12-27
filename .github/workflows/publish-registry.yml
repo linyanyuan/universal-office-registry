@@ -45,7 +45,11 @@ jobs:
               node scripts/build-registry.mjs
               git add -A dist/registry.json releases
               if ! git diff --cached --quiet; then
-                git commit --amend --no-edit
+                if [ "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)" ]; then
+                  git commit -m "chore(registry): rebuild index and prune obsolete releases"
+                else
+                  git commit --amend --no-edit
+                fi
               fi
               git push origin HEAD:main
             fi

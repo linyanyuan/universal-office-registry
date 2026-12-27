@@ -12,6 +12,7 @@ import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const defaultRoot = path.resolve(__dirname, "..");
+const PLUGIN_ID_RE = /^[a-z0-9][a-z0-9.-]{1,62}$/;
 
 export function buildReleaseFileRe(pluginId) {
   const escapedId = String(pluginId || "").replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -141,12 +142,15 @@ export function pruneReleasesInDir(rootDir = defaultRoot, options = {}) {
       continue;
     }
     const pluginId = String(data?.id || "").trim();
-    if (!pluginId) continue;
+    if (!PLUGIN_ID_RE.test(pluginId)) continue;
     if (onlyPlugin && pluginId !== onlyPlugin) continue;
     keptPlugins += 1;
 
     const stale = selectStaleReleaseFiles(pluginId, releaseFiles, data, keep);
     for (const fileName of stale) {
+      if (fileName.includes("/") || fileName.includes("\\") || fileName.includes("..")) {
+        continue;
+      }
       const targetPath = path.join(releasesDir, fileName);
       if (!dryRun && fs.existsSync(targetPath)) {
         fs.rmSync(targetPath, { force: true });
