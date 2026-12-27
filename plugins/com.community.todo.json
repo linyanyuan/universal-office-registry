@@ -30,10 +30,10 @@
     "macos",
     "android"
   ],
-  "releasedAt": "2026-12-27T14:46:18.227Z",
+  "releasedAt": "2026-12-27T15:00:16.010Z",
   "screenshots": [],
-  "sha256": "529f1b0417b0e9065065aa9138f84bdbd3bfca0a8b1acfb7fdaadee2dd0d9056",
-  "sizeBytes": 56586,
+  "sha256": "b2f9e961dd8d5c0664766590ca01bbe436842bcbb344355a2005d52f837b73c2",
+  "sizeBytes": 56642,
   "tagline": "从一段话整理多项待办。桌面便签与卡片绳均可直接点击勾选，卡片绳透明空白区域自动鼠标穿透。",
   "tags": [
     "效率工具",
