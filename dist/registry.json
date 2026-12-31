@@ -1,7 +1,7 @@
 {
   "registryVersion": 1,
   "registryName": "Universal Office 官方扩展市场",
-  "updatedAt": "2026-12-27T15:00:39.592Z",
+  "updatedAt": "2026-12-31T02:58:45.001Z",
   "plugins": [
     {
       "id": "com.uoffice.pomodoro",
@@ -230,6 +230,51 @@
       "trustTier": "community",
       "downloadUrl": "https://market.universaloffice.cc/mirror/releases/com.community.my-plugin-0.3.0.uop",
       "iconUrl": "https://market.universaloffice.cc/mirror/assets/com.community.my-plugin/icon.svg"
+    },
+    {
+      "author": {
+        "name": "Community Developer",
+        "verified": false
+      },
+      "category": "效率工具",
+      "changelog": "v1.3.0 发布",
+      "description": "面向桌面与移动双端打造的高保真长文与小说阅读器。原生支持 TXT 智能转码分章（UTF-8/GBK/GB18030）、EPUB、Markdown 与 HTML 电子书导入；内置精致排版引擎、上下滚动与左右翻页双模式、全文检索、多色划线笔记导出、正则替换净化、TTS 听书与自动阅读；深度融合 Universal Office AI 伴读、全局搜索与万能笔记联动。",
+      "hasAiSkills": true,
+      "hasAiTools": true,
+      "icon": "puzzle",
+      "id": "com.community.novel-reader",
+      "kind": "plugin",
+      "latestVersion": "1.3.0",
+      "license": "MIT",
+      "minHostVersion": "0.1.0",
+      "name": "阅读",
+      "permissions": [
+        "storage:self",
+        "ai:register-tools",
+        "ai:register-skills",
+        "ai:read-active-context",
+        "cross-plugin:com.uoffice.notes:read",
+        "files:.txt,.md,.epub,.html,.htm,.json",
+        "net:http:*"
+      ],
+      "platforms": [
+        "windows",
+        "macos",
+        "android"
+      ],
+      "releasedAt": "2026-12-31T02:58:32.051Z",
+      "screenshots": [],
+      "sha256": "7187360b6bdaaea9c54683b33b31b70c7a5c1e2fb4683c796eded886d8558214",
+      "sizeBytes": 153862,
+      "tagline": "面向桌面与移动双端打造的高保真长文与小说阅读器。原生支持 TXT 智能转码分章（UTF-8/GBK/GB18030）...",
+      "tags": [
+        "效率工具",
+        "AI",
+        "工具"
+      ],
+      "trustTier": "community",
+      "downloadUrl": "https://market.universaloffice.cc/mirror/releases/com.community.novel-reader-1.3.0.uop",
+      "iconUrl": "https://market.universaloffice.cc/mirror/assets/com.community.novel-reader/icon.svg"
     },
     {
       "author": {
