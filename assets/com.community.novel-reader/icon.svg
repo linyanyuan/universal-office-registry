@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+  <defs>
+    <linearGradient id="uo-reader-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#355E8C" />
+      <stop offset="100%" stop-color="#1E3A5E" />
+    </linearGradient>
+    <linearGradient id="uo-reader-l" x1="0" y1="0" x2="1" y2="0.85">
+      <stop offset="0%" stop-color="#FBF8F1" />
+      <stop offset="100%" stop-color="#ECE3D3" />
+    </linearGradient>
+    <linearGradient id="uo-reader-r" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F2EADC" />
+      <stop offset="100%" stop-color="#E0D4BF" />
+    </linearGradient>
+    <linearGradient id="uo-reader-rib" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F2BC64" />
+      <stop offset="100%" stop-color="#D48C34" />
+    </linearGradient>
+  </defs>
+  <rect width="48" height="48" rx="12" fill="url(#uo-reader-bg)" />
+  <rect x="0.75" y="0.75" width="46.5" height="46.5" rx="11.25" fill="none" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1.5" />
+  <path d="M9.5 14.2 C14.5 13 19.8 13.7 23.4 16.4 V35.8 C19.8 33.4 14.5 32.8 9.5 34 Z" fill="url(#uo-reader-l)" />
+  <path d="M38.5 14.2 C33.5 13 28.2 13.7 24.6 16.4 V35.8 C28.2 33.4 33.5 32.8 38.5 34 Z" fill="url(#uo-reader-r)" />
+  <path d="M29 13.4 L34.2 13.1 V24.5 L31.6 22.1 L29 24.5 Z" fill="url(#uo-reader-rib)" />
+</svg>
