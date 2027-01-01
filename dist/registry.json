@@ -1,7 +1,7 @@
 {
   "registryVersion": 1,
   "registryName": "Universal Office 官方扩展市场",
-  "updatedAt": "2027-01-01T01:11:40.467Z",
+  "updatedAt": "2027-01-01T02:25:29.242Z",
   "plugins": [
     {
       "id": "com.uoffice.pomodoro",
@@ -237,14 +237,14 @@
         "verified": false
       },
       "category": "效率工具",
-      "changelog": "v1.5.1 发布",
+      "changelog": "v1.5.3 发布",
       "description": "面向桌面与移动双端打造的高保真长文与小说阅读器。原生支持 TXT 智能转码分章（UTF-8/GBK/GB18030）、EPUB、Markdown 与 HTML 电子书导入；内置精致排版引擎、上下滚动与左右翻页双模式、全文检索、多色划线笔记导出、正则替换净化、TTS 听书与自动阅读；深度融合 Universal Office AI 伴读、全局搜索与万能笔记联动。",
       "hasAiSkills": true,
       "hasAiTools": true,
       "icon": "puzzle",
       "id": "com.community.novel-reader",
       "kind": "plugin",
-      "latestVersion": "1.5.1",
+      "latestVersion": "1.5.3",
       "license": "MIT",
       "minHostVersion": "0.1.0",
       "name": "阅读",
@@ -262,10 +262,10 @@
         "macos",
         "android"
       ],
-      "releasedAt": "2027-01-01T01:11:17.636Z",
+      "releasedAt": "2027-01-01T02:25:11.487Z",
       "screenshots": [],
-      "sha256": "ebdba9d0d9831a74301ded3d073bd723cd52287c717c33b6cde6f4a311d5bb62",
-      "sizeBytes": 183898,
+      "sha256": "1081631c031f9cd72da1adee8da2540dcf5210ec6e575201af387634db3cfc19",
+      "sizeBytes": 185001,
       "tagline": "面向桌面与移动双端打造的高保真长文与小说阅读器。原生支持 TXT 智能转码分章（UTF-8/GBK/GB18030）...",
       "tags": [
         "效率工具",
@@ -273,7 +273,7 @@
         "工具"
       ],
       "trustTier": "community",
-      "downloadUrl": "https://market.universaloffice.cc/mirror/releases/com.community.novel-reader-1.5.1.uop",
+      "downloadUrl": "https://market.universaloffice.cc/mirror/releases/com.community.novel-reader-1.5.3.uop",
       "iconUrl": "https://market.universaloffice.cc/mirror/assets/com.community.novel-reader/icon.svg"
     },
     {
